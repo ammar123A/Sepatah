@@ -1,7 +1,7 @@
 import vue from '@vitejs/plugin-vue'
 
 // Two pages: index.html is the static landing (the taste-skill kit in public/assets), app.html the Vue app
-// for every other route (/:slug, /admin, /g/:token). Netlify does the same split in public/_redirects.
+// for every other route (/:slug, /admin, /g/:token). Cloudflare Pages does the same split in functions/_middleware.js.
 const appShell = {
   name: 'app-shell',
   configureServer(server) {

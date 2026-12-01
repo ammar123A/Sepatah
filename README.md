@@ -29,12 +29,16 @@ Malaysian wedding QR video guestbook: video wishes and a photo booth from a tabl
 npm install
 npm run dev        # http://localhost:5173, use --host to open on a phone on the same Wi-Fi (camera still needs HTTPS)
 npm run check      # invitation helpers (calendar file, phone links, countdown), prints "invite ok"
-npm run build      # dist/, deploy to Netlify (public/_redirects handles SPA routes)
+npm run build      # dist/, deployed by Cloudflare Pages (functions/_middleware.js handles app routes)
 ```
-On Netlify set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as environment variables before building.
+
+## Deploy (Cloudflare Pages)
+Connect the GitHub repo in Cloudflare: Workers & Pages → Create → Pages → Connect to Git. Use build command `npm run build` and output directory `dist`, and add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as build environment variables. Every push to `main` deploys. Don't use drag-and-drop upload, because it skips `functions/` and the app routes would break.
+
+To test locally: `npm run build && npx wrangler pages dev dist`.
 
 ## Routes
-Two pages: `index.html` is the static landing at `/` (built with the taste-skill kit in `public/assets`, no Vue), `app.html` is the Vue app for every other path (`vite.config.js` rewrites to it in dev, `public/_redirects` on Netlify).
+Two pages: `index.html` is the static landing at `/` (built with the taste-skill kit in `public/assets`, no Vue), `app.html` is the Vue app for every other path (`vite.config.js` rewrites to it in dev, `functions/_middleware.js` on Cloudflare Pages).
 
 | Path | Who | What |
 |---|---|---|
