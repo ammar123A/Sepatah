@@ -56,7 +56,7 @@ async function prepare() {
 }
 function recStream() {
   const cam = stream()
-  if (!layers || !HTMLCanvasElement.prototype.captureStream) return cam
+  if (!layers || !HTMLCanvasElement.prototype.captureStream || (showDebug && location.search.includes('plain'))) return cam // ?debug&plain: raw camera, for testing
   const c = Object.assign(document.createElement('canvas'), REC), g = c.getContext('2d'), v = camEl.value, [x, y, w, h] = layers.win
   const draw = () => {
     g.drawImage(layers.bg, 0, 0)
