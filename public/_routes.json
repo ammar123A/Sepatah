@@ -1,5 +1,0 @@
-{
-  "version": 1,
-  "include": ["/*"],
-  "exclude": ["/_app/*", "/assets/*", "/favicon.svg", "/logo.svg", "/share.jpg", "/Sepatah_logo.zip"]
-}

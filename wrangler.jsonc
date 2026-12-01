@@ -1,0 +1,7 @@
+{
+  "name": "sepatah",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  // Files in dist are served first; worker.js only runs for paths with no matching file.
+  "assets": { "directory": "./dist", "binding": "ASSETS" }
+}
