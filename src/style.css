@@ -381,6 +381,11 @@ div.polaroid .cap { position: absolute; left: 0; right: 0; bottom: 0; height: au
 .list small { color: var(--mut); }
 .tag { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 6px; border: 1px solid var(--ctl); color: var(--mut); }
 .tag.on { border-color: var(--deep); background: var(--deep); color: var(--on-deep); }
+/* admin leads: one card per enquiry, its actions wrap under it on a phone */
+.leads { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.leads li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--card); animation: rise .4s var(--ease) both; }
+.leads small { color: var(--mut); }
+.leads .row { flex-wrap: wrap; }
 .check-row { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 500; }
 .check-row input { width: 20px; height: 20px; accent-color: var(--deep); }
 .ok { margin: 0; font-size: var(--fs-sm); font-weight: 700; color: var(--deep); }

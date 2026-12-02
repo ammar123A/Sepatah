@@ -18,11 +18,17 @@ Malaysian wedding QR video guestbook: video wishes and a photo booth from a tabl
    ```
    `MAIL_FROM` must be on a domain verified in Resend (until then `onboarding@resend.dev` only delivers to the Resend account's own email).
    Check a run by hand: `curl -X POST https://<ref>.supabase.co/functions/v1/expire -H "x-cron-secret: <secret>"`. Past runs: `select * from net._http_response order by created desc limit 5;`
-4. Authentication â†’ Users â†’ **Add user** (Mato's email + password). Copy the user id, then in the SQL editor:
+4. Telegram alerts for new leads (optional; leads still land in admin without it). In Telegram, message **@BotFather** → `/newbot` → copy the token. Send your new bot any message, then open `https://api.telegram.org/bot<token>/getUpdates` and copy `result[0].message.chat.id`. In the SQL editor:
+   ```sql
+   select vault.create_secret('<token>', 'telegram_token');
+   select vault.create_secret('<chat id>', 'telegram_chat');
+   ```
+   Check: submit the landing form once; past sends are in `select * from net._http_response order by created desc limit 5;`.
+5. Authentication â†’ Users â†’ **Add user** (Mato's email + password). Copy the user id, then in the SQL editor:
    ```sql
    insert into admin_users values ('<user id>');
    ```
-5. Copy `.env.example` to `.env` and fill in the URL + anon (publishable) key.
+6. Copy `.env.example` to `.env` and fill in the URL + anon (publishable) key.
 
 ## Run
 ```
@@ -42,7 +48,7 @@ Two pages: `index.html` is the static landing at `/` (built with the taste-skill
 
 | Path | Who | What |
 |---|---|---|
-| `/` | couples | the landing page (`index.html`): English, WhatsApp is the main action |
+| `/` | couples | the landing page (`index.html`): English. The main action is the booking form (`#tempah`, `src/lead.js`), with WhatsApp beside it |
 | `/:slug` | guests | invitation, RSVP, pre-event video wish (until the QR window opens) |
 | `/:slug/tetamu` | guests (QR) | video wish + photo, during the event window |
 | `/g/:token` | couple (secret link) | three galleries (early wishes, guestbook, photos), download, share |
@@ -54,6 +60,9 @@ Guests can't read anything except the `public_events` view. An upload is three c
 `start_upload` (RPC checks published, window, type, duration, per-device rate limit, then reserves a row) â†’
 file POST to the private `media` bucket (a storage policy allows only a freshly reserved path whose window is still open) â†’
 `finish_upload` (RPC confirms the file exists, then makes the row visible).
+
+## Leads
+The landing form calls `submit_lead` (RPC: checks the date, one wedding a day, and rate-limits to 3 per phone and 30 overall an hour), which saves to `leads` and sends Mato a Telegram message through pg_net. Picking a date calls `date_booked`, which answers only yes or no. A date is taken once an event or a **confirmed** lead is on it. `/admin` lists upcoming leads: Confirm blocks the date, Decline frees it.
 
 ## Gallery expiry
 `expires_at` defaults to QR close + 3 days (editable per event). Every hour `expire` emails the couple (in the event's language) once their gallery is within 24 h of deletion, then, once `expires_at` passes, deletes the files through the Storage API, deletes the event's `assets` folder (music, frames), deletes the wish/photo rows and sets `expired_at`. RSVPs are kept. Moving `expires_at` later re-arms the reminder.

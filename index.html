@@ -364,6 +364,37 @@
     #pakej .grid.fill > .frame--fill { height: 120px; }
   }
 
+  /* ---------- #tempah: the booking form on one glass card (fields and status from system.css .form) ---------- */
+  #tempah .lead-card { padding: clamp(22px, 3vw, 40px); border: 1px solid var(--glass-line); border-radius: 28px;
+    background: var(--glass); box-shadow: var(--glass-shadow); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  #tempah .field[hidden] { display: none; }
+  #tempah .field { align-content: start; } /* a neighbour's error line never pushes this field's box down */
+  #tempah .field :is(input, select) { background: #fffdf8; }
+  #tempah .form .btn { width: 100%; }
+  #tempah .consent { font-size: 14px; color: var(--p-muted); }
+  .date-note { font-size: 14px; color: var(--p-muted); }
+  .date-note:empty { display: none; }
+  #tempah .field-hint { font-size: 14px; font-weight: 400; color: var(--p-muted); }
+  .date-note[data-state="free"] { color: #2a6b45; }
+  .date-note[data-state="booked"] { color: #9f3520; }
+  /* sent: the form gives way to one clear confirmation, a deep-green tick over the couple's name and date */
+  #tempah .lead-done { display: grid; justify-items: start; gap: 16px; animation: lead-in .45s var(--ease) both; }
+  #tempah .lead-done[hidden] { display: none; }
+  #tempah .lead-done:focus { outline: none; }
+  .lead-done__badge { width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 14px 28px -12px rgba(31,58,45,.6);
+    background: #1f3a2d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 5' fill='none' stroke='%23f4efe6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 30px no-repeat; }
+  #tempah .lead-done h3 { font: 400 clamp(28px, 1.4vw + 20px, 40px)/1.1 var(--font-display); letter-spacing: -.02em; color: var(--p-ink); }
+  #tempah .lead-done p { font-size: var(--t-lead); line-height: 1.5; color: var(--p-ink); max-width: 40ch; }
+  #tempah .lead-done b { font-weight: 650; white-space: nowrap; }
+  #tempah .lead-again { min-height: 44px; padding: 0; border: 0; background: none; font: 600 16px/1 var(--font-text); color: var(--p-accent);
+    text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  #tempah .form__status[data-state="error"] { color: #9f3520; font-weight: 600; }
+  @keyframes lead-in { from { opacity: 0; transform: translateY(12px); } }
+  @media (prefers-reduced-motion: reduce) { #tempah .lead-done { animation: none; } }
+  #tempah .lead-wa { color: var(--p-ink); font-weight: 600; text-underline-offset: 3px; }
+  @media (max-width: 639px) { #tempah .lead-card { background: #fbf8f2; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+  @media (prefers-reduced-transparency: reduce) { #tempah .lead-card { background: #fbf8f2; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
   /* ---------- the close ---------- */
   /* a phone: the fixed WhatsApp bar never covers the last footer links */
   @media (max-width: 639px) { footer.closing .closing__links { padding-bottom: var(--bar, 0px); } }
@@ -433,9 +464,10 @@
       <div class="nav__item"><a class="nav__link" href="#gambar">Photos</a></div>
       <div class="nav__item"><a class="nav__link" href="#pakej">Packages</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
+      <div class="nav__item"><a class="nav__link" href="#tempah">Book</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary btn--wa" href="https://wa.me/601111474745?text=Hi%20Sepatah%2C%20I%27m%20interested%20in%20the%20video%20guestbook.%20Wedding%20date%3A%20" target="_blank" rel="noopener">WhatsApp us your date</a>
+      <a class="btn btn--primary" href="#tempah">Check your date</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -457,7 +489,7 @@
             <h1 id="hero-h">A <em>video</em> guestbook for your wedding</h1>
             <p class="hero__lead">Guests scan the QR on their table and record a 30-second wish for the two of you. Straight from their phone, no app needed.</p>
             <div class="btn-row">
-              <a class="btn btn--primary btn--wa" href="https://wa.me/601111474745?text=Hi%20Sepatah%2C%20I%27m%20interested%20in%20the%20video%20guestbook.%20Wedding%20date%3A%20" target="_blank" rel="noopener">WhatsApp us your date</a>
+              <a class="btn btn--primary" href="#tempah">Check your date</a>
             </div>
           </div>
         </div>
@@ -666,6 +698,51 @@
       </div>
     </div>
   </section>
+  <section class="section" id="tempah" aria-labelledby="tempah-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="tempah-h">Check your <em>wedding date</em></h2>
+          <p class="t-lead measure">We take one wedding a day. Tell us about yours and we’ll WhatsApp you to confirm the date and send the price.</p>
+          <p>Rather chat first? <a class="lead-wa" href="https://wa.me/601111474745?text=Hi%20Sepatah%2C%20I%27m%20interested%20in%20the%20video%20guestbook.%20Wedding%20date%3A%20" target="_blank" rel="noopener">WhatsApp us</a></p>
+        </div>
+        <div class="lead-card span-7 start-6">
+          <form class="form" id="lead-form" data-fix="{n} to fix.">
+            <label class="field">Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+            <label class="field">WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" pattern="[0-9+\-\s]{9,18}" maxlength="20" required data-error="Enter a phone number, like 012-345 6789."></label>
+            <label class="field">Wedding date<input name="date" type="date" required><small class="date-note" id="date-note" aria-live="polite"></small></label>
+            <label class="field">Guests (pax)<input name="pax" type="number" inputmode="numeric" min="1" max="5000" placeholder="500"></label>
+            <label class="field">Starts at<select name="start" data-hours><option value="">Not sure yet</option></select></label>
+            <label class="field">Ends at<select name="end" data-hours><option value="">Not sure yet</option></select></label>
+            <label class="field">Package
+              <select name="package" required>
+                <option value="" disabled selected>Choose a package</option>
+                <option value="asas">Asas · RM150</option>
+                <option value="kenangan">Kenangan · RM190</option>
+                <option value="lengkap">Lengkap · RM220</option>
+              </select>
+            </label>
+            <label class="field">Add-on<select name="addons" disabled><option value="">Choose a package first</option></select></label>
+            <label class="field field--full" data-frames hidden>Printed QR frames
+              <input name="frames" type="number" inputmode="numeric" min="1" max="30" placeholder="30" required>
+              <small class="field-hint" data-frames-hint>Up to 30 frames are included.</small>
+            </label>
+            <label class="field field--full">Location<input name="location" autocomplete="off" maxlength="200" placeholder="Hall or venue, town" required></label>
+            <div hidden aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+            <p class="consent">By sending, you agree that Sepatah keeps these details to contact you about your wedding.</p>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Send my details</button></div>
+            <p class="form__status" data-form-status></p>
+          </form>
+          <div class="lead-done" id="lead-done" tabindex="-1" hidden>
+            <span class="lead-done__badge" aria-hidden="true"></span>
+            <h3>Thank you, <span data-done="name"></span>. We’ve got your details.</h3>
+            <p>We’ll WhatsApp you at <b data-done="phone"></b> soon to confirm <b data-done="date"></b> and send the price.</p>
+            <button type="button" class="lead-again">Send another enquiry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer closing" id="contact" aria-labelledby="close-h">
@@ -673,7 +750,7 @@
     <div class="closing__cta close--photo">
       <div class="section-head--split">
         <div><h2 id="close-h">Tell us your <em>wedding date</em></h2><p class="t-lead">We’ll reply on WhatsApp with the package that fits.</p></div>
-        <a class="btn btn--primary btn--wa" href="https://wa.me/601111474745?text=Hi%20Sepatah%2C%20I%27m%20interested%20in%20the%20video%20guestbook.%20Wedding%20date%3A%20" target="_blank" rel="noopener">WhatsApp us your date</a>
+        <a class="btn btn--primary" href="#tempah">Check your date</a>
       </div>
       <div class="close__media"><img src="/assets/img/photo-f200541151-960.jpg" srcset="/assets/img/photo-f200541151-500.jpg 500w, /assets/img/photo-f200541151-960.jpg 960w, /assets/img/photo-f200541151-1440.jpg 1440w" sizes="(max-width: 639px) 150vw, 100vw" alt="A white pelamin with a sofa, lanterns and flowers under a house porch" width="960" height="722" loading="lazy" decoding="async" data-source="stand-in" data-subject="pelamin"></div>
     </div>
@@ -685,7 +762,7 @@
         </div>
         <div class="span-2 footer__col"><h3>Guestbook</h3><ul><li><a href="#video">Video wishes</a></li><li><a href="#gambar">Photo booth</a></li><li><a href="#rsvp">Invitation &amp; RSVP</a></li></ul></div>
         <div class="span-2 footer__col"><h3>The wedding</h3><ul><li><a href="#cara">How it works</a></li><li><a href="#galeri">Gallery</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Packages</h3><ul><li><a href="#pakej">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Packages</h3><ul><li><a href="#pakej">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="#tempah">Check your date</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Samples</h3><ul><li><a href="/aina-hakim/tetamu">Guestbook</a></li><li><a href="/aina-hakim">Invitation</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -698,11 +775,12 @@
 </footer>
 
 <nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--primary btn--wa" href="https://wa.me/601111474745?text=Hi%20Sepatah%2C%20I%27m%20interested%20in%20the%20video%20guestbook.%20Wedding%20date%3A%20" target="_blank" rel="noopener">WhatsApp us your date</a>
+  <a class="btn btn--primary" href="#tempah">Check your date</a>
 </nav>
 
 <script type="module" src="/assets/system.js"></script>
 <script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/src/lead.js"></script>
 </body>
 </html>
