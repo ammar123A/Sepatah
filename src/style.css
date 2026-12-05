@@ -296,6 +296,7 @@ div.polaroid .cap { position: absolute; left: 0; right: 0; bottom: 0; height: au
 .roll-leave-to { transform: translateY(-100%); opacity: 0; }
 .count small { display: block; margin-top: 8px; font-size: 13px; font-weight: 500; color: var(--mut); }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.yt { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: var(--ink); }
 .agenda { margin: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 18px; }
 .agenda dt { padding-bottom: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .agenda dd { position: relative; margin: 0; padding: 0 0 18px 20px; border-left: 1.5px solid var(--line); color: var(--mut); }

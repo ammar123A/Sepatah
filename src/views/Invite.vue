@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { sb, assetUrl, useEvent } from '../lib.js'
 import { kadBox } from '../themes.js'
 import { t, initLang, dateStr, timeStr, LangToggle } from '../i18n.js'
-import { ics, intl, left } from '../invite.js'
+import { ics, intl, left, ytId } from '../invite.js'
 import Recorder from '../Recorder.vue'
 
 const UNITS = ['days', 'hours', 'mins', 'secs']
@@ -20,6 +20,8 @@ const { ev, state, load } = useEvent(slug, (e) => {
 })
 const couple = computed(() => ev.value && `${ev.value.bride} & ${ev.value.groom}`)
 const c = computed(() => ev.value?.content || {})
+const yt = computed(() => ytId(c.value.youtube)) // a YouTube song replaces the MP3, shown as a visible player
+const mp3 = computed(() => !yt.value && c.value.music_path)
 const art = computed(() => ev.value?.theme?.art && assetUrl(ev.value.theme.art)) // the couple's own design
 const artSize = computed(() => ev.value?.theme?.art_size || null)
 const kadMode = computed(() => ev.value?.theme?.art_mode === 'kad') // the image already has the names; otherwise it's a frame we write in
@@ -78,8 +80,8 @@ function openInvite() {
   const ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1300
   setTimeout(() => (leaving.value = true), ms)
   setTimeout(() => go('main'), ms && ms + 350)
-  if (!c.value.music_path) return
-  audio = new Audio(assetUrl(c.value.music_path))
+  if (!mp3.value) return
+  audio = new Audio(assetUrl(mp3.value))
   audio.loop = true
   audio.onplay = () => (playing.value = true)
   audio.onpause = () => (playing.value = false)
@@ -105,7 +107,7 @@ onBeforeUnmount(() => {
       <header class="bar">
         <div class="mark sm quiet">Sepatah</div>
         <div class="row">
-          <button v-if="screen !== 'cover' && c.music_path" class="back" :aria-label="t('music')" :aria-pressed="playing" @click="toggleMusic">
+          <button v-if="screen !== 'cover' && mp3" class="back" :aria-label="t('music')" :aria-pressed="playing" @click="toggleMusic">
             <svg class="ic"><use href="#i-music" /></svg>
           </button>
           <LangToggle />
@@ -201,6 +203,13 @@ onBeforeUnmount(() => {
           <dl class="agenda">
             <template v-for="(a, i) in c.aturcara" :key="i"><dt>{{ a.time }}</dt><dd>{{ a.item }}</dd></template>
           </dl>
+        </section>
+
+        <!-- YouTube's terms need the player visible; autoplay works after the envelope tap on most phones, iPhone guests tap play -->
+        <section v-if="yt" class="sec">
+          <h2>{{ t('music') }}</h2>
+          <iframe class="yt" :src="`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&loop=1&playlist=${yt}&playsinline=1&rel=0`"
+            :title="t('music')" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
         </section>
 
         <section id="rsvp" class="sec">

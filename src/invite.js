@@ -31,3 +31,6 @@ export function left(at, now) {
   const s = Math.max(0, Math.floor((at - now) / 1000))
   return [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]
 }
+
+// YouTube video id from a pasted link (watch, youtu.be, shorts, embed, live, music.youtube), else null
+export const ytId = (url) => url?.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/)?.[1] || null

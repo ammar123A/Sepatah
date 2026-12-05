@@ -1,6 +1,6 @@
 // Runnable check for src/invite.js: npm run check
 import assert from 'node:assert/strict'
-import { ics, intl, left } from './invite.js'
+import { ics, intl, left, ytId } from './invite.js'
 
 const timed = ics(
   { slug: 'a-b', event_date: '2026-12-01', starts_at: '2026-12-01T03:00:00Z', venue: 'Dewan Seri', address: 'Jalan 1, Shah Alam\nSelangor' },
@@ -19,5 +19,12 @@ assert.equal(intl('+60 12 345 6789'), '60123456789')
 
 assert.deepEqual(left(Date.UTC(2026, 0, 2, 1, 2, 3), Date.UTC(2026, 0, 1)), [1, 1, 2, 3])
 assert.deepEqual(left(0, 1000), [0, 0, 0, 0])
+
+for (const u of ['https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10s', 'https://youtu.be/dQw4w9WgXcQ?si=abc', 'https://youtube.com/shorts/dQw4w9WgXcQ',
+  'https://music.youtube.com/watch?v=dQw4w9WgXcQ&list=RD', 'https://m.youtube.com/watch?feature=share&v=dQw4w9WgXcQ'])
+  assert.equal(ytId(u), 'dQw4w9WgXcQ', u)
+assert.equal(ytId('https://example.com/song.mp3'), null)
+assert.equal(ytId(''), null)
+assert.equal(ytId(undefined), null)
 
 console.log('invite ok')

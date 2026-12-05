@@ -6,6 +6,7 @@ import QRCode from 'qrcode'
 import { sb, assetUrl, fmt } from '../lib.js'
 import MapPicker from '../MapPicker.vue'
 import { PRESETS, FONTS, LAYOUTS, resolve, themeVars, loadFont, contrast, textPairs, template, frameProblem, artWarnings, compose, findHole, findHoles, photoMask, fitHoles, fitBox, fitSingle, fitStrip, placeWin } from '../themes.js'
+import { ytId } from '../invite.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -38,7 +39,7 @@ const NO_THEME = { preset: 'zamrud', deep: '', accent: '', paper: '', font: '', 
 const f = ref({
   slug: '', bride: '', groom: '', event_date: '', start_time: '', end_time: '', venue: '', address: '',
   window_start: '', window_end: '', expires_at: '', default_lang: 'ms', published: false, couple_email: '', rsvp: false,
-  content: { hosts: '', aturcara: [], contacts: [], music_path: '', lat: null, lng: null, place_id: null },
+  content: { hosts: '', aturcara: [], contacts: [], music_path: '', youtube: '', lat: null, lng: null, place_id: null },
   theme: { ...NO_THEME },
 })
 const state = ref(isNew ? 'ok' : 'loading') // loading | ok | missing
@@ -52,7 +53,7 @@ if (!isNew) {
     for (const k of TS) data[k] = toLocal(data[k])
     data.start_time = toLocal(data.starts_at).slice(11)
     data.end_time = toLocal(data.ends_at).slice(11)
-    data.content = { hosts: '', aturcara: [], contacts: [], music_path: '', lat: null, lng: null, place_id: null, ...data.content }
+    data.content = { hosts: '', aturcara: [], contacts: [], music_path: '', youtube: '', lat: null, lng: null, place_id: null, ...data.content }
     data.theme = { ...NO_THEME, ...data.theme }
     for (const k in data) if (data[k] === null) data[k] = ''
     f.value = data
@@ -672,8 +673,16 @@ function drawSheet(card) {
       </section>
 
       <section v-if="!isNew && f.rsvp" id="music" class="fs">
-        <header><h2>Music</h2><p class="hint left">Plays after "Buka Undangan".</p></header>
+        <header><h2>Music</h2><p class="hint left">The MP3 plays after "Buka Undangan". A YouTube link replaces it and shows as a small player on the invitation.</p></header>
         <div class="fs-body">
+          <label class="field"><span>YouTube link <em>(optional)</em></span>
+            <input v-model.trim="f.content.youtube" type="url" inputmode="url" placeholder="https://youtu.be/..." />
+          </label>
+          <p v-if="f.content.youtube && !ytId(f.content.youtube)" class="err">That doesn't look like a YouTube video link.</p>
+          <template v-else-if="f.content.youtube">
+            <iframe class="yt" :src="`https://www.youtube-nocookie.com/embed/${ytId(f.content.youtube)}?rel=0`" title="YouTube preview" allow="encrypted-media"></iframe>
+            <p class="hint left">Press play to check it. Some songs are blocked outside YouTube; if this says "Video unavailable", use the MP3 instead.</p>
+          </template>
           <audio v-if="f.content.music_path" :src="assetUrl(f.content.music_path)" controls style="width: 100%"></audio>
           <label class="field"><span>{{ f.content.music_path ? 'Replace' : 'Upload' }} MP3 <em>(max 10 MB)</em></span>
             <input type="file" accept="audio/mpeg" :disabled="busy" @change="onMusic" />
