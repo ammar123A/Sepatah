@@ -93,15 +93,14 @@
   .btn--primary::after { content: ""; position: absolute; inset: 0; z-index: -1;
     background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.3) 50%, transparent 65%);
     transform: translateX(-110%); transition: transform .8s var(--ease); }
-  .btn--wa::before { content: ""; flex: none; width: 20px; height: 20px; background: currentColor;
-    -webkit-mask: url(/assets/icons/whatsapp.svg) center / contain no-repeat; mask: url(/assets/icons/whatsapp.svg) center / contain no-repeat; }
-  .btn--glass { color: var(--ink); background: var(--glass); border: 1px solid var(--glass-line);
-    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); }
+  /* the "try the sample" pill: solid green so it reads as a button against the cream, a step below the terracotta */
+  .btn--ink { color: #fff; border: 0; background: var(--p-ink);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 2px 4px rgba(31,58,45,.18), 0 14px 28px -12px rgba(31,58,45,.6); }
   @media (hover: hover) and (pointer: fine) {
     .btn--primary:hover { transform: translateY(-2px);
       box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -2px 0 rgba(0,0,0,.14), 0 4px 8px rgba(168,56,31,.22), 0 22px 36px -14px rgba(168,56,31,.75); }
     .btn--primary:hover::after { transform: translateX(110%); }
-    .btn--glass:hover { transform: translateY(-2px); background: rgba(255,255,255,.82); }
+    .btn--ink:hover { transform: translateY(-2px); background: #2a4c3b; }
   }
   .btn:active { transform: translateY(1px) scale(.98); }
   .nav .btn { --btn-h: 46px; padding: 0 20px; font-size: 15px; }
@@ -391,7 +390,7 @@
   #tempah .form__status[data-state="error"] { color: #9f3520; font-weight: 600; }
   @keyframes lead-in { from { opacity: 0; transform: translateY(12px); } }
   @media (prefers-reduced-motion: reduce) { #tempah .lead-done { animation: none; } }
-  #tempah .lead-wa { color: var(--p-ink); font-weight: 600; text-underline-offset: 3px; }
+  #tempah .lead-ig { color: var(--p-ink); font-weight: 600; text-underline-offset: 3px; }
   @media (max-width: 639px) { #tempah .lead-card { background: #fbf8f2; -webkit-backdrop-filter: none; backdrop-filter: none; } }
   @media (prefers-reduced-transparency: reduce) { #tempah .lead-card { background: #fbf8f2; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
@@ -412,7 +411,7 @@
   /* a reader who asks for less transparency gets the same cards, solid */
   @media (prefers-reduced-transparency: reduce) {
     .nav, .actionbar, .nav__menu { background: var(--p-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
-    .feat .rows > li, #faq .faq > .faq__item, #pakej .rows > li, .btn--glass { background: #fbf8f2; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .feat .rows > li, #faq .faq > .faq__item, #pakej .rows > li { background: #fbf8f2; -webkit-backdrop-filter: none; backdrop-filter: none; }
     .hero__over > :first-child { background: #fbf8f2; }
     .arches li { background: #22392d; }
   }
@@ -509,7 +508,7 @@
             <li><span class="rows__name">Print-ready table cards in your wedding colours</span></li>
             <li><span class="rows__name">Only the two of you can watch them</span></li>
           </ul>
-          <div class="btn-row"><a class="btn btn--glass" href="/aina-hakim/tetamu">Try the sample guestbook <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+          <div class="btn-row"><a class="btn btn--ink" href="/aina-hakim/tetamu">Try the sample guestbook <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
         </div>
         <div class="span-6 start-7 device-col">
           <!-- the recorder guests open from the QR (src/Recorder.vue), drawn in live HTML -->
@@ -644,7 +643,7 @@
             <li><span class="rows__name">A countdown and a song of your choice</span></li>
             <li><span class="rows__name">Early video wishes from guests who can’t make it</span></li>
           </ul>
-          <div class="btn-row"><a class="btn btn--glass" href="/aina-hakim">See the sample invitation <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+          <div class="btn-row"><a class="btn btn--ink" href="/aina-hakim">See the sample invitation <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
         </div>
         <div class="span-6 start-7 device-col">
           <div class="device" role="img" aria-label="Aina and Hakim’s floral-framed invitation on a phone screen, with a countdown and an RSVP button">
@@ -704,7 +703,7 @@
         <div class="span-5 stack-4">
           <h2 id="tempah-h">Check your <em>wedding date</em></h2>
           <p class="t-lead measure">We take one wedding a day. Tell us about yours and we’ll WhatsApp you to confirm the date and send the price.</p>
-          <p>Rather chat first? <a class="lead-wa" href="https://wa.me/601111474745?text=Hi%20Sepatah%2C%20I%27m%20interested%20in%20the%20video%20guestbook.%20Wedding%20date%3A%20" target="_blank" rel="noopener">WhatsApp us</a></p>
+          <p>Rather chat first? <a class="lead-ig" href="https://instagram.com/sepatah.my" target="_blank" rel="noopener">Message us on Instagram @sepatah.my</a></p>
         </div>
         <div class="lead-card span-7 start-6">
           <form class="form" id="lead-form" data-fix="{n} to fix.">
