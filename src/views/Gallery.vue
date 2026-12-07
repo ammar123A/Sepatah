@@ -26,7 +26,7 @@ async function load(quiet) {
   loadedAt = Date.now()
   if (first) {
     initLang(data.default_lang)
-    document.title = `${data.bride} & ${data.groom} | Sepatah`
+    document.title = `${data.groom} & ${data.bride} | Sepatah`
     applyTheme(data.theme)
     tab.value = TABS.find(([k]) => list(k).length)?.[0] || 'pre'
   }
@@ -49,7 +49,7 @@ const saving = ref(null) // null | { done, total }
 const zipErr = ref(false)
 async function saveAll() {
   const label = TABS.find(([k]) => k === tab.value)[1]
-  const name = `${g.value.bride}-${g.value.groom}-${t(label)}.zip`.replace(/[^\p{L}\p{N}.-]+/gu, '-')
+  const name = `${g.value.groom}-${g.value.bride}-${t(label)}.zip`.replace(/[^\p{L}\p{N}.-]+/gu, '-')
   zipErr.value = false
   let out
   try {
@@ -89,7 +89,7 @@ async function saveAll() {
 const copied = ref(false)
 async function share() {
   const url = location.href
-  if (navigator.share) return navigator.share({ title: `${g.value.bride} & ${g.value.groom}`, url }).catch(() => {})
+  if (navigator.share) return navigator.share({ title: `${g.value.groom} & ${g.value.bride}`, url }).catch(() => {})
   try {
     await navigator.clipboard.writeText(url)
     copied.value = true
@@ -130,7 +130,7 @@ function show(it, i) {
     <main v-else class="screen">
       <div class="gal-head">
         <div class="eyebrow">{{ t('galEyebrow') }}</div>
-        <h1 class="h1">{{ g.bride }} <i class="amp">&amp;</i> {{ g.groom }}</h1>
+        <h1 class="h1">{{ g.groom }} <i class="amp">&amp;</i> {{ g.bride }}</h1>
         <p class="hint">{{ dateStr(g.event_date) }}</p>
         <p class="lede">{{ t('galExpires', { when: dateStr(g.expires_at) }) }}</p>
         <button class="btn sm" @click="share"><svg class="ic sm"><use href="#i-share" /></svg>{{ t(copied ? 'copied' : 'share') }}</button>

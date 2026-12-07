@@ -25,7 +25,7 @@ async function remind(e: any) {
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env('RESEND_API_KEY')}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: env('MAIL_FROM'), to: e.couple_email, ...MAIL[lang](`${e.bride} & ${e.groom}`, when, `${env('SITE_URL')}/g/${e.gallery_token}`) }),
+    body: JSON.stringify({ from: env('MAIL_FROM'), to: e.couple_email, ...MAIL[lang](`${e.groom} & ${e.bride}`, when, `${env('SITE_URL')}/g/${e.gallery_token}`) }),
   })
   if (!r.ok) throw new Error(`resend ${r.status} ${await r.text()}`)
   ok(await sb.from('events').update({ reminded_at: new Date().toISOString() }).eq('id', e.id))

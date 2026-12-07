@@ -97,7 +97,7 @@ const full = () => (document.fullscreenElement ? document.exitFullscreen() : doc
     </div>
 
     <div v-else-if="!photos.length" class="state">
-      <h2 class="live-names">{{ ev.bride }} <i class="amp">&amp;</i> {{ ev.groom }}</h2>
+      <h2 class="live-names">{{ ev.groom }} <i class="amp">&amp;</i> {{ ev.bride }}</h2>
       <p>Guests' photos appear here once approved.</p>
     </div>
 
@@ -109,7 +109,7 @@ const full = () => (document.fullscreenElement ? document.exitFullscreen() : doc
     </Transition>
 
     <div class="live-foot">
-      <span v-if="ev && photos.length" class="live-couple">{{ ev.bride }} &amp; {{ ev.groom }}</span>
+      <span v-if="ev && photos.length" class="live-couple">{{ ev.groom }} &amp; {{ ev.bride }}</span>
       <div class="mark sm">Sepatah</div>
     </div>
   </main>

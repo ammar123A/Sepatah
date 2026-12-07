@@ -152,7 +152,7 @@ async function logout() {
         <ul v-else class="list">
           <li v-for="(e, i) in events" :key="e.id" :class="`ev-${phase(e)}`">
             <RouterLink :to="`/admin/e/${e.id}`" :style="{ animationDelay: i * 50 + 'ms' }">
-              <span><b class="ev-names">{{ e.bride }} &amp; {{ e.groom }}</b><br /><small>/{{ e.slug }}</small></span>
+              <span><b class="ev-names">{{ e.groom }} &amp; {{ e.bride }}</b><br /><small>/{{ e.slug }}</small></span>
               <span class="row">
                 <small>{{ e.event_date }}</small>
                 <span class="tag" :class="`ev-${phase(e)}`">{{ EV[phase(e)] }}</span>

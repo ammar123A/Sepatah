@@ -16,9 +16,9 @@ const router = useRouter()
 const { ev, state, load } = useEvent(slug, (e) => {
   if (e.rsvp === false) return router.replace(`/${slug}/tetamu`) // === so a DB without the column keeps today's invitation
   initLang(e.default_lang)
-  document.title = `${e.bride} & ${e.groom} | Sepatah`
+  document.title = `${e.groom} & ${e.bride} | Sepatah`
 })
-const couple = computed(() => ev.value && `${ev.value.bride} & ${ev.value.groom}`)
+const couple = computed(() => ev.value && `${ev.value.groom} & ${ev.value.bride}`)
 const c = computed(() => ev.value?.content || {})
 const yt = computed(() => ytId(c.value.youtube)) // a YouTube song replaces the MP3, shown as a visible player
 const mp3 = computed(() => !yt.value && c.value.music_path)
@@ -67,7 +67,7 @@ async function rsvp() {
 // ---- envelope: seal → flap → card slides out → main. Timings match the CSS transition delays ----
 const opening = ref(false)
 const leaving = ref(false)
-const initials = computed(() => ev.value && `${ev.value.bride[0]}${ev.value.groom[0]}`)
+const initials = computed(() => ev.value && `${ev.value.groom[0]}${ev.value.bride[0]}`)
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -135,7 +135,7 @@ onBeforeUnmount(() => {
           <span class="env-card" :class="{ fr: art && !kadMode }">
             <img v-if="art" :src="art" alt="" />
             <small>{{ t('inviteEyebrow') }}</small>
-            <b>{{ ev.bride }} <i>&amp;</i> {{ ev.groom }}</b>
+            <b>{{ ev.groom }} <i>&amp;</i> {{ ev.bride }}</b>
             <small>{{ dateStr(ev.event_date) }}</small>
           </span>
           <span class="env-front"></span>
@@ -164,7 +164,7 @@ onBeforeUnmount(() => {
             <img :src="art" :width="artSize?.[0]" :height="artSize?.[1]" alt="" />
             <div>
               <div class="eyebrow">{{ t('inviteEyebrow') }}</div>
-              <h1 class="names"><span>{{ ev.bride }}</span><span class="amp">&amp;</span><span>{{ ev.groom }}</span></h1>
+              <h1 class="names"><span>{{ ev.groom }}</span><span class="amp">&amp;</span><span>{{ ev.bride }}</span></h1>
               <div class="orn"></div>
               <p class="lede">{{ dateStr(ev.event_date) }}</p>
             </div>
@@ -174,7 +174,7 @@ onBeforeUnmount(() => {
           <div class="eyebrow">{{ t('inviteEyebrow') }}</div>
           <p v-if="c.hosts" class="txt" style="white-space: pre-line"><b>{{ c.hosts }}</b></p>
           <p v-if="c.hosts" class="lede">{{ t('inviteIntro') }}</p>
-          <h1 class="names"><span>{{ ev.bride }}</span><span class="amp">&amp;</span><span>{{ ev.groom }}</span></h1>
+          <h1 class="names"><span>{{ ev.groom }}</span><span class="amp">&amp;</span><span>{{ ev.bride }}</span></h1>
           <div class="orn"></div>
           <p class="lede">{{ dateStr(ev.event_date) }}</p>
         </div>

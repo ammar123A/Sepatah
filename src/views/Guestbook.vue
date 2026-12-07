@@ -11,10 +11,10 @@ import CamError from '../CamError.vue'
 const slug = useRoute().params.slug
 const { ev, state, load } = useEvent(slug, (e) => {
   initLang(e.default_lang)
-  document.title = `${e.bride} & ${e.groom} | Sepatah`
+  document.title = `${e.groom} & ${e.bride} | Sepatah`
   loadOverlays(e.theme)
 })
-const couple = computed(() => ev.value && `${ev.value.bride} & ${ev.value.groom}`)
+const couple = computed(() => ev.value && `${ev.value.groom} & ${ev.value.bride}`)
 const date = computed(() => ev.value && dateStr(ev.value.event_date))
 const art = computed(() => ev.value?.theme?.art && assetUrl(ev.value.theme.art)) // the couple's own design
 const artSize = computed(() => ev.value?.theme?.art_size || null)
@@ -254,7 +254,7 @@ async function send() {
       <main v-else :key="screen" class="screen" :class="{ tight: screen === 'photo' }">
         <template v-if="screen === 'landing' && phase !== 'open'">
           <div class="hero">
-            <h1 class="names"><span>{{ ev.bride }}</span><span class="amp">&amp;</span><span>{{ ev.groom }}</span></h1>
+            <h1 class="names"><span>{{ ev.groom }}</span><span class="amp">&amp;</span><span>{{ ev.bride }}</span></h1>
             <div class="orn"><i></i></div>
           </div>
           <div class="state light">
@@ -270,13 +270,13 @@ async function send() {
             <template v-if="kadMode"><h1 class="sr">{{ couple }}</h1><img class="kad sm" :src="art" :style="kadBox(artSize, 40)" :alt="t('kadAlt', { couple })" /></template>
             <div v-else class="framed sm" :style="artSize && { '--ar': artSize[0] / artSize[1] }">
               <img :src="art" :width="artSize?.[0]" :height="artSize?.[1]" alt="" />
-              <div><div class="eyebrow">{{ t('eyebrow') }}</div><h1 class="names"><span>{{ ev.bride }}</span><span class="amp">&amp;</span><span>{{ ev.groom }}</span></h1></div>
+              <div><div class="eyebrow">{{ t('eyebrow') }}</div><h1 class="names"><span>{{ ev.groom }}</span><span class="amp">&amp;</span><span>{{ ev.bride }}</span></h1></div>
             </div>
             <p class="lede">{{ t('lede') }}</p>
           </div>
           <div v-else class="hero arch">
             <div class="eyebrow">{{ t('eyebrow') }}</div>
-            <h1 class="names"><span>{{ ev.bride }}</span><span class="amp">&amp;</span><span>{{ ev.groom }}</span></h1>
+            <h1 class="names"><span>{{ ev.groom }}</span><span class="amp">&amp;</span><span>{{ ev.bride }}</span></h1>
             <div class="orn"><i></i></div>
             <p class="lede">{{ t('lede') }}</p>
           </div>

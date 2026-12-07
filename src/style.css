@@ -134,8 +134,8 @@ a { color: var(--ink); }
 .framed { position: relative; width: 100%; container-type: inline-size; }
 .framed > img { display: block; width: 100%; height: auto; }
 .framed > div { position: absolute; inset: 18% 16%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqi; text-align: center; }
-.framed .names { font-size: clamp(24px, 12cqi, 64px); text-wrap: balance; }
-.framed .eyebrow, .framed .lede { font-size: clamp(12px, 4cqi, 18px); }
+.framed .names { font-size: clamp(28px, 16cqi, 96px); text-wrap: balance; }
+.framed .eyebrow, .framed .lede { font: 400 clamp(14px, 6cqi, 30px)/1.2 var(--names); } /* same font as the names */
 .framed.sm { width: min(300px, 100%, max(120px, (100dvh - 420px) * var(--ar, .71))); } /* height-capped like .kad.sm; --ar = art width/height */
 .env-card.fr img { object-position: center; }
 .env-card.fr > :not(img) { position: relative; } /* text above the frame image */
@@ -355,7 +355,7 @@ div.polaroid .cap { position: absolute; left: 0; right: 0; bottom: 0; height: au
 .field input[type=color] { width: 100%; padding: 4px; cursor: pointer; }
 .theme-pv { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--paper); color: var(--ink); }
 .theme-pv .arch { padding: 56px 20px 28px; }
-.theme-pv .names { font-size: 40px; }
+.theme-pv .arch .names { font-size: 40px; }
 .theme-pv .kad { max-height: 280px; }
 .theme-pv .btn { align-self: stretch; pointer-events: none; }
 /* photo box over a couple's own frame (admin) */

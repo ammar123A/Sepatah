@@ -15,7 +15,12 @@ export const PRESETS = [
   { id: 'pandan', name: 'Pandan', paper: '#F1F2E6', card: '#FAFBF3', ink: '#1D2318', mut: '#5B6352', deep: '#3D5A2A', deep2: '#4A6B34', deep3: '#2A401C', onDeep: '#F2F3E4', accent: '#A84B24', accent2: '#8E3F1E', onAccent: '#FFF6EE', font: 'Gloock', petal: '#EDB48F' },
 ]
 
-export const FONTS = ['Gloock', 'Cormorant Garamond', 'Playfair Display', 'Great Vibes', 'Parisienne']
+// Google Fonts family names, grouped: serif, script, playful
+export const FONTS = [
+  'Gloock', 'Cormorant Garamond', 'Playfair Display', 'Cinzel', 'Italiana',
+  'Great Vibes', 'Parisienne', 'Allura', 'Sacramento', 'Dancing Script', 'Pacifico', 'Yellowtail',
+  'Sniglet', 'Fredoka', 'Chewy', 'Gochi Hand', 'Patrick Hand', 'Caveat', 'Permanent Marker',
+]
 
 // Preset + the couple's overrides, as plain hex colours (canvas needs literals, not color-mix)
 export function resolve(theme) {

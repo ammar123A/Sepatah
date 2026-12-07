@@ -287,7 +287,7 @@ watch(() => [f.value.theme.strip, f.value.theme.strip_fit], async ([path, fit]) 
   const sg = shot.getContext('2d')
   sg.fillStyle = '#9AA39C'
   sg.fillRect(0, 0, 4, 3)
-  const c = compose(fit || LAYOUTS.strip, [shot, shot, shot], { overlay: img, bg: r.card, fg: r.deep, sub: r.mut }, { couple: `${f.value.bride} & ${f.value.groom}`, date: f.value.event_date, font: r.font, logo: logo.naturalWidth ? logo : null })
+  const c = compose(fit || LAYOUTS.strip, [shot, shot, shot], { overlay: img, bg: r.card, fg: r.deep, sub: r.mut }, { couple: `${f.value.groom} & ${f.value.bride}`, date: f.value.event_date, font: r.font, logo: logo.naturalWidth ? logo : null })
   if (path === f.value.theme.strip) stripSample.value = c.toDataURL('image/jpeg', 0.7)
 }, { immediate: true })
 const dlTemplate = (name) => Object.assign(document.createElement('a'), { href: template(name), download: `sepatah-${name}-template.png` }).click()
@@ -358,13 +358,13 @@ async function drawCard(ev, url) {
   const date = new Date(ev.event_date + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   text('Video guestbook', '#px "Young Serif"', 56, '#C4472D', 216)
   // full names (binti/bin) go on two lines rather than shrinking to nothing
-  const names = `${ev.bride} & ${ev.groom}`
+  const names = `${ev.groom} & ${ev.bride}`
   g.font = '110px Gloock'
   const one = g.measureText(names).width <= W - 200
   if (one) text(names, '#px Gloock', 110, '#1F3A2D', 346)
   else {
-    text(ev.bride, '#px Gloock', 88, '#1F3A2D', 308)
-    text(`& ${ev.groom}`, '#px Gloock', 88, '#1F3A2D', 398)
+    text(ev.groom, '#px Gloock', 88, '#1F3A2D', 308)
+    text(`& ${ev.bride}`, '#px Gloock', 88, '#1F3A2D', 398)
   }
   text(date, '700 #px Figtree', 38, '#5C635D', one ? 418 : 462)
   // rounded corners only cut into the quiet zone, never the code
@@ -424,7 +424,7 @@ function drawSheet(card) {
     <nav class="ae-nav" aria-label="Sections"><a v-for="[sid, label] in sections" :key="sid" :href="`#${sid}`">{{ label }}</a></nav>
     <form class="form" @submit.prevent="save()">
       <div class="stack">
-        <h1 class="h1">{{ isNew ? 'New event' : `${f.bride} & ${f.groom}` }}</h1>
+        <h1 class="h1">{{ isNew ? 'New event' : `${f.groom} & ${f.bride}` }}</h1>
         <p v-if="!isNew" class="hint left">
           <template v-if="f.rsvp">Invitation: <a :href="`/${f.slug}`" target="_blank">{{ origin }}/{{ f.slug }}</a><br /></template>
           QR guestbook: <a :href="`/${f.slug}/tetamu`" target="_blank">{{ origin }}/{{ f.slug }}/tetamu</a><br />
@@ -512,8 +512,8 @@ function drawSheet(card) {
         <div class="fs-body">
           <label class="check-row"><input v-model="f.rsvp" type="checkbox" /> Invitation + RSVP <em>(add-on: venue, aturcara, contacts, music)</em></label>
           <div class="cols c3">
-            <label class="field"><span>Bride</span><input v-model="f.bride" required maxlength="40" /></label>
             <label class="field"><span>Groom</span><input v-model="f.groom" required maxlength="40" /></label>
+            <label class="field"><span>Bride</span><input v-model="f.bride" required maxlength="40" /></label>
             <label class="field"><span>Wedding date</span><input v-model="f.event_date" type="date" required /></label>
           </div>
           <label class="field"><span>Wedding link</span>
@@ -540,7 +540,7 @@ function drawSheet(card) {
             <label class="field"><span>Paper</span><input type="color" :value="th.paper" @input="f.theme.paper = $event.target.value" /></label>
           </div>
           <label class="field"><span>Names font</span>
-            <select v-model="f.theme.font"><option value="">{{ presetFont }} (preset)</option><option v-for="x in FONTS" :key="x" :value="x">{{ x }}</option></select>
+            <select v-model="f.theme.font"><option value="">{{ presetFont }} (preset)</option><option v-for="x in FONTS" :key="x" :value="x" :style="{ fontFamily: `'${x}', serif` }">{{ x }}</option></select>
           </label>
           <button v-if="customised" type="button" class="linkbtn" style="align-self: start" @click="pickPreset(f.theme.preset)">Reset to preset</button>
           <p v-for="w in lowContrast" :key="w" class="err" role="alert"><svg class="ic sm"><use href="#i-alert" /></svg>{{ w }} is hard to read (under 4.5:1). Pick a darker or lighter colour.</p>
@@ -548,9 +548,9 @@ function drawSheet(card) {
             <img v-if="f.theme.art && f.theme.art_mode === 'kad'" class="kad" :src="assetUrl(f.theme.art)" alt="Kad artwork" />
             <div v-else-if="f.theme.art" class="framed">
               <img :src="assetUrl(f.theme.art)" alt="" />
-              <div><div class="eyebrow">Walimatul Urus</div><div class="names"><span>{{ f.bride || 'Aina' }}</span><span class="amp">&amp;</span><span>{{ f.groom || 'Hakim' }}</span></div><p class="lede">{{ f.event_date || 'Tarikh majlis' }}</p></div>
+              <div><div class="eyebrow">Walimatul Urus</div><div class="names"><span>{{ f.groom || 'Hakim' }}</span><span class="amp">&amp;</span><span>{{ f.bride || 'Aina' }}</span></div><p class="lede">{{ f.event_date || 'Tarikh majlis' }}</p></div>
             </div>
-            <div v-else class="arch"><div class="names"><span>{{ f.bride || 'Aina' }}</span><span class="amp">&amp;</span><span>{{ f.groom || 'Hakim' }}</span></div></div>
+            <div v-else class="arch"><div class="names"><span>{{ f.groom || 'Hakim' }}</span><span class="amp">&amp;</span><span>{{ f.bride || 'Aina' }}</span></div></div>
             <span class="btn primary">Hantar jawapan</span>
           </div>
           <template v-if="!isNew">
@@ -568,7 +568,7 @@ function drawSheet(card) {
               <div v-if="key === 'frame' && f.theme.frame && f.theme.frame_fit" class="fit">
                 <div class="fit-box" :style="{ aspectRatio: `${f.theme.frame_fit.w} / ${f.theme.frame_fit.h}` }">
                   <img :src="assetUrl(f.theme.frame)" alt="" />
-                  <div v-if="f.theme.frame_fit.cap" class="fit-cap" :style="boxStyle(f.theme.frame_fit, [0, f.theme.frame_fit.cap[0], f.theme.frame_fit.w, f.theme.frame_fit.cap[1]])">{{ f.bride || 'Aina' }} &amp; {{ f.groom || 'Hakim' }}</div>
+                  <div v-if="f.theme.frame_fit.cap" class="fit-cap" :style="boxStyle(f.theme.frame_fit, [0, f.theme.frame_fit.cap[0], f.theme.frame_fit.w, f.theme.frame_fit.cap[1]])">{{ f.groom || 'Hakim' }} &amp; {{ f.bride || 'Aina' }}</div>
                   <div class="fit-win" :style="boxStyle(f.theme.frame_fit, f.theme.frame_fit.wins[0])" @pointerdown.prevent="dragWin($event, false)"><span class="fit-handle" @pointerdown.stop.prevent="dragWin($event, true)"></span></div>
                 </div>
                 <label class="check-row"><input type="checkbox" :checked="!!f.theme.frame_fit.cap" @change="f.theme.frame_fit = placeWin(f.theme.frame_fit, f.theme.frame_fit.wins[0], $event.target.checked)" /> Names and date under the photo</label>
