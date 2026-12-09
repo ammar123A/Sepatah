@@ -112,22 +112,87 @@
   .nav__logo img { display: block; height: 26px; width: auto; }
   .nav__menu { background: rgba(250,247,241,.9); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
 
-  /* ---------- hero: the headline on a paper liquid-glass pane over the photograph: the photo glows through the blur,
-     brightness() lifts the dark curtains under it so the ink keeps its contrast ---------- */
-  .hero--film .hero__media { border-radius: 32px; }
-  .hero__over > :first-child {
-    position: relative; overflow: hidden; max-width: 760px; padding: clamp(28px, 3.6vw, 56px); border-radius: 28px;
-    background: linear-gradient(150deg, rgba(251,248,242,.7), rgba(244,239,230,.52));
-    border: 1px solid rgba(255,255,255,.55);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.25), inset 0 0 40px rgba(255,255,255,.18), 0 40px 80px -40px rgba(0,0,0,.6);
-    color: var(--p-ink); --ink: var(--p-ink); --muted: var(--p-muted); --line: rgba(31,58,45,.12);
-    -webkit-backdrop-filter: blur(30px) saturate(170%) brightness(1.25); backdrop-filter: blur(30px) saturate(170%) brightness(1.25); }
-  .hero__over > :first-child::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(70% 60% at 0% 0%, rgba(255,255,255,.5), transparent 60%), radial-gradient(50% 50% at 100% 100%, rgba(196,71,45,.1), transparent 70%); }
-  .hero__over > :first-child > * { position: relative; }
-  .hero__over h1 { max-width: 12ch; }
-  .hero__over .hero__lead { font-size: var(--t-lead); max-width: 40ch; color: var(--p-ink); }
-  .hero__over .btn-row { margin-top: var(--s-6); }
+  /* ---------- hero (.hx): an e-card invitation that moves. Copy on the left; on the right the pelamin in an arch with
+     flourishes at its feet, a guest recording, two booth prints, a QR card and a new-wish note floating round it;
+     petals fall over all of it. Every move is src/hero.js; without it (or with reduced motion) this is the still card ---------- */
+  main > .hx { overflow: clip; isolation: isolate; }
+  .hx__glow, .hx__petals { position: absolute; inset: 0; pointer-events: none; }
+  .hx__glow { z-index: 0; }
+  .hx__glow i { position: absolute; width: 56vw; aspect-ratio: 1; border-radius: 50%; }
+  .hx__glow i:nth-child(1) { left: -16vw; top: -18vw; background: radial-gradient(closest-side, rgba(242,184,160,.75), rgba(242,184,160,0)); }
+  .hx__glow i:nth-child(2) { right: -14vw; top: 2vw; background: radial-gradient(closest-side, rgba(147,186,148,.5), rgba(147,186,148,0)); }
+  .hx__glow i:nth-child(3) { left: 28vw; bottom: -30vw; background: radial-gradient(closest-side, rgba(226,186,110,.38), rgba(226,186,110,0)); }
+  .hx__petals { z-index: 3; }
+  .hx__petal { position: absolute; left: 0; top: 0; }
+  .hx__petal i { display: block; width: var(--s); height: calc(var(--s) * .78); border-radius: 80% 0 80% 0; background: var(--c);
+    box-shadow: inset -2px -2px 4px rgba(0,0,0,.08), inset 2px 2px 4px rgba(255,255,255,.4); }
+  .hx > .wrap { z-index: 2; }
+  .hx__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--gutter); align-items: center; height: 100%; }
+  .hx__copy { display: grid; gap: var(--s-5); justify-items: start; }
+  .hx__kicker { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    color: var(--p-ink); background: rgba(255,255,255,.62); border: 1px solid rgba(31,58,45,.1); box-shadow: 0 8px 24px -14px rgba(31,58,45,.45); }
+  .hx__kicker span { width: 8px; height: 8px; border-radius: 50%; background: #c4472d; box-shadow: 0 0 0 4px rgba(196,71,45,.16); }
+  .hx h1 { font-size: clamp(44px, 4.4vw, 76px); line-height: 1.02; letter-spacing: -.03em; }
+  .hx__word { position: relative; display: inline-block; padding-right: .06em; }
+  .hx__line { position: absolute; left: 0; bottom: -.02em; width: 100%; height: .26em; overflow: visible; }
+  .hx__line path { fill: none; stroke: var(--p-accent); stroke-width: 4; stroke-linecap: round; opacity: .75; }
+  .hx__lead { font-size: var(--t-lead); max-width: 38ch; color: var(--p-muted); }
+  .hx .btn-row { margin-top: var(--s-2); }
+  .hx__stage { position: relative; height: 100%; max-height: 740px; }
+  /* the arch: 2:3, as tall as the stage allows, a paper rim round it; the flourishes frame its feet */
+  .hx__archwrap { position: absolute; left: 50%; top: 50%; height: 90%; aspect-ratio: 2 / 3; translate: -50% -50%; }
+  .hx__arch { position: absolute; inset: 0; overflow: hidden; border-radius: 999px 999px 26px 26px; background: #e9e1d2;
+    box-shadow: 0 0 0 8px #fbf8f2, 0 0 0 9px rgba(31,58,45,.14), 0 60px 90px -44px rgba(31,58,45,.6); }
+  .hx__arch > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+  .hx__rec { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; white-space: nowrap;
+    font-size: 13px; font-weight: 600; color: #fff; background: rgba(15,28,21,.55); border: 1px solid rgba(255,255,255,.18);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .hx__rec b { width: 9px; height: 9px; border-radius: 50%; background: #ef5a3c; box-shadow: 0 0 0 4px rgba(239,90,60,.28); }
+  .hx__rec time { font-variant-numeric: tabular-nums; opacity: .8; }
+  .hx__fl { position: absolute; top: -5%; width: 44%; height: auto; z-index: 1; pointer-events: none; }
+  .hx__fl { transform-origin: 50% 0%; }
+  .hx__fl--a { left: -17%; }
+  .hx__fl--b { right: -17%; }
+  .hx__float { position: absolute; z-index: 2; }
+  .hx__card { position: relative; }
+  .hx__fr { aspect-ratio: var(--ar); border-radius: 4px; overflow: hidden; box-shadow: 0 2px 4px rgba(31,58,45,.18), 0 34px 50px -24px rgba(31,58,45,.6); }
+  .hx__fr > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hx__fr > .hx__ph { object-fit: cover; }
+  .hx__print { left: -2%; bottom: 4%; width: 29%; rotate: -9deg; }
+  .hx__strip { right: 1%; top: 30%; width: 12.5%; rotate: 8deg; }
+  .hx__qr { left: 0; top: 30%; rotate: -6deg; }
+  .hx__qr .hx__card { display: grid; justify-items: center; gap: 8px; padding: 14px 14px 12px; border-radius: 18px; background: #fffdf8;
+    box-shadow: 0 2px 4px rgba(31,58,45,.1), 0 30px 44px -24px rgba(31,58,45,.55); font-size: 12px; font-weight: 650; color: var(--p-ink); }
+  .hx__qrimg { width: 86px; height: 86px; }
+  .hx__wish { right: -1%; bottom: 10%; }
+  .hx__wish .hx__card { display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 20px; color: var(--p-inv-ink);
+    background: linear-gradient(150deg, rgba(20,42,31,.94), rgba(31,58,45,.88)); border: 1px solid rgba(255,255,255,.16);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 26px 44px -22px rgba(15,28,21,.7); white-space: nowrap; }
+  .hx__wish .hx__card b { display: block; font-size: 14px; }
+  .hx__wish small { display: block; font-size: 12px; color: var(--p-inv-muted); }
+  .hx__play { position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #c4472d; }
+  .hx__play::before { content: ""; position: absolute; left: 14px; top: 11px; border-left: 11px solid #fff; border-block: 7px solid transparent; }
+  .hx__hearts { position: absolute; right: 22px; top: 0; pointer-events: none; }
+  .hx__hearts svg { position: absolute; right: 0; top: 0; width: 18px; fill: #e2664a; opacity: 0; }
+  /* under 1024 the card stands below the copy; a phone keeps the arch, the two prints and the note */
+  @media (max-width: 1023px) {
+    .hx__in { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); align-content: start; height: auto; }
+    .hx__stage { height: 560px; }
+  }
+  @media (max-width: 639px) {
+    .hx h1 { font-size: clamp(40px, 11vw, 52px); }
+    .hx__kicker { font-size: 12px; }
+    .hx__in { row-gap: var(--s-6); padding-bottom: var(--s-6); }
+    .hx__stage { height: 430px; margin-inline: calc(var(--gut) * -.5); }
+    .hx__archwrap { height: 94%; }
+    .hx__qr { display: none; }
+    .hx__print { left: 0; bottom: 2%; width: 36%; }
+    .hx__strip { right: 2%; top: 24%; width: 17%; }
+    .hx__wish { right: 0; bottom: 18%; }
+    .hx__wish .hx__card { padding: 9px 14px 9px 9px; gap: 10px; }
+    .hx__play { width: 30px; height: 30px; }
+    .hx__play::before { left: 11px; top: 8px; }
+  }
 
   /* ---------- .feat (#video, #gambar, #rsvp): copy and ticked rows beside a live-HTML mockup ---------- */
   .feat .rows { display: grid; gap: 10px; }
@@ -176,11 +241,26 @@
   .rec-live i { width: 8px; height: 8px; border-radius: 50%; background: #e0603f; }
   .rec-cam p { position: absolute; color: #fff; inset: auto 0 0; margin: 0; padding: 36px 16px 16px; border-radius: 0 0 22px 22px; text-align: center; font: italic 400 18px/1.25 var(--font-display); background: linear-gradient(transparent, rgba(10,22,16,.85)); }
   /* the ring fills as the 30 s run: 18 s in, 60% */
-  .rec-btn { position: relative; flex: none; width: 72px; height: 72px; border-radius: 50%; background: conic-gradient(#1f3a2d 0 60%, rgba(28,34,30,.12) 0); }
+  .rec-btn { --p: 60; --in: 25px; --br: 6px; position: relative; flex: none; width: 72px; height: 72px; border-radius: 50%; background: conic-gradient(#1f3a2d 0 calc(var(--p) * 1%), rgba(28,34,30,.12) 0); }
   .rec-btn::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: #f2ede3; }
-  .rec-btn::after { content: ""; position: absolute; inset: 25px; border-radius: 6px; background: #c4472d; }
+  .rec-btn::after { content: ""; position: absolute; inset: var(--in); border-radius: var(--br); background: #c4472d; }
+  /* src/scenes.js plays the recorder: the press, the count to 0:30, then this note and a burst of hearts */
+  .rec-sent { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 6px; border-radius: inherit; text-align: center;
+    color: #fff; background: rgba(20,42,31,.74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; }
+  .rec-sent svg { width: 64px; height: 64px; margin-bottom: 6px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .rec-sent circle { stroke: rgba(255,255,255,.35); stroke-width: 2; }
+  .rec-sent path { stroke: #f2b8a0; stroke-width: 3.5; }
+  .rec-sent b { font: 400 26px/1.1 var(--font-display); }
+  .rec-sent small { font-size: 13px; opacity: .8; }
+  .rec-hearts { position: absolute; left: 50%; top: 46%; z-index: 3; pointer-events: none; }
+  .rec-hearts svg { position: absolute; left: -10px; top: -10px; width: 20px; fill: #f08a70; opacity: 0; }
   /* #gambar: what the booth gives back, a 4:5 single and a three-shot strip on white card */
-  .booth { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 36px); padding-block: var(--s-6); height: 100%; }
+  .booth { position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 36px); padding-block: var(--s-6); height: 100%; }
+  /* src/scenes.js: a 3-2-1, the flash, then the prints come out and develop */
+  .booth__count { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; }
+  .booth__count span { grid-area: 1 / 1; font: 400 clamp(110px, 12vw, 170px)/1 var(--font-display); color: #1f3a2d; opacity: 0; }
+  .booth__flash { position: absolute; inset: -20% 0; z-index: 4; pointer-events: none; opacity: 0;
+    background: radial-gradient(closest-side, #fff 30%, rgba(255,255,255,.85) 60%, rgba(255,255,255,0)); }
   .print { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 12px 12px 0; border-radius: 6px; background: #fff;
     box-shadow: 0 2px 6px rgba(31,58,45,.1), 0 36px 60px -30px rgba(31,58,45,.6); }
   .print { container-type: inline-size; }
@@ -323,6 +403,48 @@
     .arches .sw { display: none; }
   }
 
+  /* the couple's own frames: the copy and a picker beside a stage where the prints lie in a stack (src/frames.js moves them) */
+  #reka .own { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); align-items: center; }
+  .own__copy { display: grid; gap: var(--s-5); align-content: center; }
+  .own__title { font: 400 var(--t-h2)/1.05 var(--font-display); letter-spacing: -.02em; }
+  .own__title em { color: var(--p-inv-accent); padding-right: .08em; }
+  .own__lead { color: var(--p-inv-muted); }
+  .own__pick { display: grid; margin-top: var(--s-3); border-top: 1px solid rgba(255,255,255,.14); }
+  .own__pick button { position: relative; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: var(--s-4); padding: 18px 4px; border: 0;
+    border-bottom: 1px solid rgba(255,255,255,.14); background: none; color: var(--p-inv-muted); font: inherit; text-align: left; cursor: pointer; transition: color .3s; }
+  .own__pick button:hover, .own__pick [aria-pressed="true"] { color: var(--p-inv-ink); }
+  .own__pick button:focus-visible { outline: 2px solid var(--p-inv-accent); outline-offset: 2px; }
+  .own__no { font: 500 13px/1 var(--font-text); letter-spacing: .08em; opacity: .6; }
+  .own__nm { display: flex; align-items: baseline; gap: 12px; font: 400 24px/1.2 var(--font-display); letter-spacing: -.01em; }
+  .own__nm small { font: 500 13px/1 var(--font-text); letter-spacing: .04em; opacity: .7; }
+  .own__sw { width: 14px; height: 14px; border-radius: 50%; background: var(--c); border: 1.5px solid rgba(255,255,255,.55); transition: scale .3s; }
+  [aria-pressed="true"] > .own__sw { scale: 1.35; }
+  .own__bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--p-inv-accent); transform: scaleX(0); transform-origin: left; }
+  [aria-pressed="true"] > .own__bar { transform: scaleX(1); }
+  #reka { overflow-x: clip; } /* the turned prints at the back of the stack may reach past a phone's edge */
+  .own__stage { position: relative; aspect-ratio: 5 / 4; }
+  /* each print sits in its depth's slot: --w of the stage's width, centred on --y, turned --r; the couple in front is 0 */
+  .pr { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: var(--ar); margin: calc(var(--w) / (var(--ar)) * -.5) 0 0;
+    border-radius: 4px; overflow: hidden; transform: rotate(var(--r)); z-index: var(--z);
+    box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 40px 60px -28px rgba(0,0,0,.8); touch-action: pan-y; }
+  .pr > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+  .pr > .fr__ph { object-fit: cover; }
+  .pr[data-depth="0"][data-kind="single"] { --x: 2%;  --y: 50%; --w: 46%;   --r: -5deg; --z: 5; }
+  .pr[data-depth="0"][data-kind="strip"]  { --x: 50%; --y: 53%; --w: 19%;   --r: 4deg;  --z: 6; }
+  .pr[data-depth="1"][data-kind="single"] { --x: 31%; --y: 46%; --w: 39%;   --r: 7deg;  --z: 3; filter: brightness(.72) saturate(.85); }
+  .pr[data-depth="1"][data-kind="strip"]  { --x: 72%; --y: 47%; --w: 16%;   --r: 12deg; --z: 4; filter: brightness(.72) saturate(.85); }
+  .pr[data-depth="2"][data-kind="single"] { --x: 50%; --y: 42%; --w: 33%;   --r: 15deg; --z: 1; filter: brightness(.5) saturate(.7); }
+  .pr[data-depth="2"][data-kind="strip"]  { --x: 85%; --y: 41%; --w: 13.5%; --r: 20deg; --z: 2; filter: brightness(.5) saturate(.7); }
+  .pr:not([data-depth="0"]) { cursor: pointer; }
+  @media (pointer: fine) { .pr[data-depth="0"] { cursor: grab; } .pr[data-depth="0"]:active { cursor: grabbing; } }
+  @media (max-width: 1023px) {
+    #reka .own { grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: var(--s-5); }
+    .own__stage { order: 1; aspect-ratio: 7 / 5; margin-block: var(--s-4); }
+    .own__pick { order: 2; }
+    .own__copy { display: contents; }
+    .own__nm { font-size: 20px; }
+  }
+
   /* ---------- #faq: each question on a glass card ---------- */
   #faq .faq { display: grid; gap: 12px; }
   #faq .faq > .faq__item { gap: 6px; padding: 22px 26px; border: 1px solid var(--glass-line); border-radius: 22px;
@@ -412,11 +534,10 @@
   @media (prefers-reduced-transparency: reduce) {
     .nav, .actionbar, .nav__menu { background: var(--p-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
     .feat .rows > li, #faq .faq > .faq__item, #pakej .rows > li { background: #fbf8f2; -webkit-backdrop-filter: none; backdrop-filter: none; }
-    .hero__over > :first-child { background: #fbf8f2; }
+    .hx__rec { background: rgba(15,28,21,.85); -webkit-backdrop-filter: none; backdrop-filter: none; }
     .arches li { background: #22392d; }
   }
 </style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/moments/lib.js">
@@ -475,22 +596,36 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--film" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__media hero__fill">
-        <!-- under 1024 the frame stands tall: a portrait crop of the same photograph (sips, 1300 x 2448 from the centre) -->
-        <picture>
-          <source media="(max-width: 1023px)" srcset="/assets/img/photo-f31931258-tall-1100.jpg 584w, /assets/img/photo-f31931258-tall-1500.jpg 796w" sizes="92vw">
-          <img src="/assets/img/photo-f31931258-1280.jpg" srcset="/assets/img/photo-f31931258-500.jpg 500w, /assets/img/photo-f31931258-960.jpg 960w, /assets/img/photo-f31931258-1280.jpg 1280w" sizes="100vw" width="1280" height="962" alt="A white pelamin with orchids and grey drapes in a wedding hall" style="--ly-pos: 50% 55%; --ly-pos-phone: 50% 40%" fetchpriority="high" decoding="async" data-phone-fill data-source="stand-in" data-subject="pelamin">
-        </picture>
-        <div class="hero__over">
-          <div>
-            <h1 id="hero-h">A <em>video</em> guestbook for your wedding</h1>
-            <p class="hero__lead">Guests scan the QR on their table and record a 30-second wish for the two of you. Straight from their phone, no app needed.</p>
-            <div class="btn-row">
-              <a class="btn btn--primary" href="#tempah">Check your date</a>
-            </div>
+  <!-- the hero, drawn like the couples' own e-card invitations: the pelamin in an arch framed by flourishes, a guest
+       recording a wish, booth prints and a new-wish note floating round it, petals falling. src/hero.js moves it all -->
+  <section class="hero hx" aria-labelledby="hero-h">
+    <div class="hx__glow" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hx__petals" aria-hidden="true"></div>
+    <div class="wrap"><div class="hero-text hx__in">
+      <div class="hx__copy">
+        <p class="hx__kicker"><span></span>Video wishes, photo booth and one private gallery</p>
+        <h1 id="hero-h">A <em class="hx__word">video<svg class="hx__line" viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M5 17C48 8 118 4 215 11"/></svg></em> guestbook for your wedding</h1>
+        <p class="hx__lead">Guests scan the QR on their table and record a 30-second wish for the two of you. Straight from their phone, no app needed.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#tempah">Check your date</a>
+          <a class="btn btn--secondary" href="#cara">How it works</a>
+        </div>
+      </div>
+      <div class="hx__stage" role="img" aria-label="A garden pelamin under draped chiffon, framed in a flowered arch while a guest records a video wish, with photo booth prints and a new-wish notification around it">
+        <div class="hx__archwrap">
+          <div class="hx__arch">
+            <img src="/assets/img/venue-glasshouse.jpg" width="386" height="518" alt="" fetchpriority="high" decoding="async" data-source="client" data-subject="pelamin">
+            <div class="hx__rec"><b></b><span>Mak Long Ros</span><time>0:12</time></div>
           </div>
+          <img class="hx__fl hx__fl--a" src="/assets/img/hero-flourish.png" alt="" width="412" height="410" decoding="async">
+          <img class="hx__fl hx__fl--b" src="/assets/img/hero-flourish-r.png" alt="" width="412" height="410" decoding="async">
+        </div>
+        <div class="hx__float hx__qr" data-depth="0.6"><div class="hx__card"><svg class="hx__qrimg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21" shape-rendering="crispEdges"><path stroke="#1f3a2d" d="M0 0.5h7m3 0h2m2 0h7M0 1.5h1m5 0h1m1 0h1m1 0h2m2 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h1m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h7M11 7.5h2M0 8.5h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h1m2 0h1M0 9.5h6m2 0h3m3 0h2m3 0h2M2 10.5h1m3 0h1m3 0h1m1 0h1m3 0h5M2 11.5h1m5 0h2m4 0h2m4 0h1M2 12.5h3m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1M8 13.5h4m1 0h1m1 0h3M0 14.5h7m2 0h3m1 0h4m1 0h3M0 15.5h1m5 0h1m3 0h4m6 0h1M0 16.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m2 0h2M0 17.5h1m1 0h3m1 0h1m2 0h1m4 0h4m1 0h1M0 18.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h4m1 0h1M0 19.5h1m5 0h1m2 0h1m4 0h2m3 0h1M0 20.5h7m1 0h1m3 0h1m1 0h4m1 0h2"/></svg><span>Scan to leave a wish</span></div></div>
+        <div class="hx__float hx__strip" data-depth="0.9"><div class="hx__card hx__fr" style="--ar:360/1080"><img src="/assets/img/frames/kids-strip.jpg" alt="" width="360" height="1080" decoding="async"><img class="hx__ph" src="/assets/img/photo-f35236470-500.jpg" alt="" width="500" height="375" decoding="async" style="top:9.26%;left:11.11%;width:77.78%;height:24.69%"><img class="hx__ph" src="/assets/img/photo-f89574706-500.jpg" alt="" width="500" height="375" decoding="async" style="top:35.19%;left:11.11%;width:77.78%;height:24.69%"><img class="hx__ph" src="/assets/img/photo-f73279180-500.jpg" alt="" width="500" height="375" decoding="async" style="top:61.11%;left:11.11%;width:77.78%;height:24.69%"></div></div>
+        <div class="hx__float hx__print" data-depth="1.4"><div class="hx__card hx__fr" style="--ar:600/750"><img src="/assets/img/frames/floral-single.jpg" alt="" width="600" height="750" decoding="async"><img class="hx__ph" src="/assets/img/photo-f35236470-500.jpg" alt="" width="500" height="375" decoding="async" style="top:16.3%;left:5.56%;width:88.88%;height:62.22%"></div></div>
+        <div class="hx__float hx__wish" data-depth="1.1">
+          <div class="hx__card"><b class="hx__play"></b><span><b>New video wish</b><small>Opah Timah &middot; 0:30</small></span></div>
+          <span class="hx__hearts"><svg viewBox="0 0 24 22"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg><svg viewBox="0 0 24 22"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg><svg viewBox="0 0 24 22"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg><svg viewBox="0 0 24 22"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg><svg viewBox="0 0 24 22"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg></span>
         </div>
       </div>
     </div></div>
@@ -517,9 +652,11 @@
               <span class="rec-pill">0:18 / 0:30</span>
               <p class="rec-names"><small>A wish for</small>Aina &amp; Hakim</p>
               <div class="rec-cam">
-                <img src="/assets/img/photo-f73279180-500.jpg" alt="" width="500" height="307" loading="lazy" decoding="async" data-source="stand-in" data-subject="wedding table">
+                <img src="/assets/img/venue-glasshouse.jpg" alt="" width="386" height="518" loading="lazy" decoding="async" data-source="client" data-subject="pelamin">
                 <span class="rec-live"><i></i>Recording</span>
                 <p>Say a few words for the couple</p>
+                <span class="rec-sent"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15.5 27l7 7 14-15"/></svg><b>Wish sent</b><small>to Aina &amp; Hakim</small></span>
+                <span class="rec-hearts"><svg viewBox="0 0 24 22"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg><svg viewBox="0 0 24 22"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg><svg viewBox="0 0 24 22"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg><svg viewBox="0 0 24 22"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg><svg viewBox="0 0 24 22"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg><svg viewBox="0 0 24 22"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg><svg viewBox="0 0 24 22"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg></span>
               </div>
               <span class="rec-btn"></span>
             </div>
@@ -537,7 +674,7 @@
           <li class="mo-pc__step">
             <h3>Before the wedding: QR table cards</h3>
             <p>Tell us your names and date. We send print-ready table card files, one for each table.</p>
-            <figure class="mo-pc__visual"><img src="/assets/img/photo-f73279180.jpg" srcset="/assets/img/photo-f73279180-500.jpg 500w, /assets/img/photo-f73279180-960.jpg 960w, /assets/img/photo-f73279180.jpg 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="A wedding banquet table with a white cloth and blue glasses" width="1280" height="785" loading="lazy" decoding="async" data-source="stand-in" data-subject="wedding table"></figure>
+            <figure class="mo-pc__visual"><img src="/assets/img/venue-tent-1448.jpg" srcset="/assets/img/venue-tent-500.jpg 500w, /assets/img/venue-tent-960.jpg 960w, /assets/img/venue-tent-1448.jpg 1448w" sizes="(max-width: 1023px) 100vw, 50vw" alt="A wedding reception under a clear tent draped in white, with crystal chandeliers and round tables set with white flowers" width="1448" height="772" loading="lazy" decoding="async" data-source="client" data-subject="wedding hall"></figure>
           </li>
           <li class="mo-pc__step">
             <h3>At the wedding: guests record wishes</h3>
@@ -570,6 +707,8 @@
         <div class="span-6 start-7 device-col">
           <!-- what the booth gives back (src/views/Guestbook.vue → compose()): a single 4:5 print and a three-shot strip -->
           <div class="booth" role="img" aria-label="Two white-framed photo booth prints, a single photo and a three-photo strip, with the names Aina and Hakim">
+            <div class="booth__count" aria-hidden="true"><span>3</span><span>2</span><span>1</span></div>
+            <div class="booth__flash" aria-hidden="true"></div>
             <figure class="print print--single" aria-hidden="true">
               <img src="/assets/img/photo-f35236470-500.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" data-source="stand-in" data-subject="ring hands">
               <figcaption><b>Aina &amp; Hakim</b><small>12 . 06 . 2027</small></figcaption>
@@ -609,8 +748,9 @@
     </div>
   </section>
 
-  <section class="section ground-inverse" id="reka" aria-labelledby="reka-h">
+  <section class="section ground-inverse g2" id="reka" aria-labelledby="reka-h">
     <div class="wrap">
+      <div class="group">
       <div class="section-head">
         <h2 id="reka-h">Ten designs, or <em>your own</em></h2>
         <p class="measure">Your wedding colours carry through to the QR table cards, the recording screen, the photo frames and the gallery.</p>
@@ -627,6 +767,28 @@
         <li style="--d:#3F5A73;--on:#EEF2F5;--pp:#EDF0F2;--ac:#A4513F;--f:'Cormorant Garamond';--fz:38px"><i>A &amp; H</i><span class="nm">Biru Kabus<span class="sw"></span></span></li>
         <li style="--d:#3D5A2A;--on:#F2F3E4;--pp:#F1F2E6;--ac:#A84B24;--f:'Gloock'"><i>A &amp; H</i><span class="nm">Pandan<span class="sw"></span></span></li>
       </ul>
+      </div>
+      <!-- the couple's own artwork (Premium): each frame as the booth gives it back, a single and a strip, stand-in photos in its windows.
+           src/frames.js deals them as a stack of prints: the picker (or a click on a print behind) brings a couple forward with GSAP Flip -->
+      <div class="group own" id="own">
+        <div class="own__copy">
+          <h3 class="own__title">Or bring <em>your own frame</em></h3>
+          <p class="own__lead measure">Send us your artwork and every booth photo comes out in it, as a single shot or a three-photo strip.</p>
+          <div class="own__pick" aria-label="Custom frame examples">
+            <button type="button" data-show="floral" aria-pressed="true"><span class="own__no">01</span><span class="own__nm">Amir &amp; Yasmin<small>Floral</small></span><span class="own__sw" style="--c:#efe7da"></span><i class="own__bar" aria-hidden="true"></i></button>
+            <button type="button" data-show="kids" aria-pressed="false"><span class="own__no">02</span><span class="own__nm">Hadi &amp; Alia<small>Playful</small></span><span class="own__sw" style="--c:#5e3a3b"></span><i class="own__bar" aria-hidden="true"></i></button>
+            <button type="button" data-show="tulip" aria-pressed="false"><span class="own__no">03</span><span class="own__nm">Amanda &amp; Nazrul<small>Tulip</small></span><span class="own__sw" style="--c:#8e1b22"></span><i class="own__bar" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="own__stage" aria-live="polite">
+          <figure class="pr" data-set="floral" data-kind="single" data-depth="0" style="--ar:600/750"><img src="/assets/img/frames/floral-single.jpg" alt="Floral frame for Amir Haziq &amp; Nur Yasmin, single shot" width="600" height="750" loading="lazy" decoding="async"><img class="fr__ph" src="/assets/img/photo-f35236470-500.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" style="top:16.3%;left:5.56%;width:88.88%;height:62.22%" data-source="stand-in"></figure>
+          <figure class="pr" data-set="floral" data-kind="strip" data-depth="0" style="--ar:360/1080"><img src="/assets/img/frames/floral-strip.jpg" alt="Floral frame for Amir Haziq &amp; Nur Yasmin, three-photo strip" width="360" height="1080" loading="lazy" decoding="async"><img class="fr__ph" src="/assets/img/photo-f89574706-500.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" style="top:8.33%;left:11.11%;width:77.78%;height:24.69%" data-source="stand-in"><img class="fr__ph" src="/assets/img/photo-f31931258-500.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" style="top:33.95%;left:11.11%;width:77.78%;height:24.69%" data-source="stand-in"><img class="fr__ph" src="/assets/img/photo-f18584874-500.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" style="top:59.57%;left:11.11%;width:77.78%;height:24.69%" data-source="stand-in"></figure>
+          <figure class="pr" data-set="kids" data-kind="single" data-depth="1" style="--ar:600/750"><img src="/assets/img/frames/kids-single.jpg" alt="Playful frame for Hadi &amp; Alia, single shot" width="600" height="750" loading="lazy" decoding="async"><img class="fr__ph" src="/assets/img/photo-f18584874-500.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" style="top:14.07%;left:11.11%;width:77.78%;height:65.19%" data-source="stand-in"></figure>
+          <figure class="pr" data-set="kids" data-kind="strip" data-depth="1" style="--ar:360/1080"><img src="/assets/img/frames/kids-strip.jpg" alt="Playful frame for Hadi &amp; Alia, three-photo strip" width="360" height="1080" loading="lazy" decoding="async"><img class="fr__ph" src="/assets/img/photo-f35236470-500.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" style="top:9.26%;left:11.11%;width:77.78%;height:24.69%" data-source="stand-in"><img class="fr__ph" src="/assets/img/photo-f89574706-500.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" style="top:35.19%;left:11.11%;width:77.78%;height:24.69%" data-source="stand-in"><img class="fr__ph" src="/assets/img/photo-f73279180-500.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" style="top:61.11%;left:11.11%;width:77.78%;height:24.69%" data-source="stand-in"></figure>
+          <figure class="pr" data-set="tulip" data-kind="single" data-depth="2" style="--ar:600/900"><img src="/assets/img/frames/tulip-single.jpg" alt="Tulip frame for Amanda &amp; Nazrul, single shot" width="600" height="900" loading="lazy" decoding="async"><img class="fr__ph" src="/assets/img/photo-f31931258-500.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" style="top:28.33%;left:10.42%;width:79%;height:43.39%" data-source="stand-in"></figure>
+          <figure class="pr" data-set="tulip" data-kind="strip" data-depth="2" style="--ar:360/1080"><img src="/assets/img/frames/tulip-strip.jpg" alt="Tulip frame for Amanda &amp; Nazrul, three-photo strip" width="360" height="1080" loading="lazy" decoding="async"><img class="fr__ph" src="/assets/img/photo-f18584874-500.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" style="top:14.13%;left:10.33%;width:79.28%;height:21.63%" data-source="stand-in"><img class="fr__ph" src="/assets/img/photo-f35236470-500.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" style="top:39.06%;left:10.33%;width:79.28%;height:21.63%" data-source="stand-in"><img class="fr__ph" src="/assets/img/photo-f89574706-500.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" style="top:64.06%;left:10.33%;width:79.28%;height:21.63%" data-source="stand-in"></figure>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -751,7 +913,7 @@
         <div><h2 id="close-h">Tell us your <em>wedding date</em></h2><p class="t-lead">We’ll reply on WhatsApp with the package that fits.</p></div>
         <a class="btn btn--primary" href="#tempah">Check your date</a>
       </div>
-      <div class="close__media"><img src="/assets/img/photo-f200541151-960.jpg" srcset="/assets/img/photo-f200541151-500.jpg 500w, /assets/img/photo-f200541151-960.jpg 960w, /assets/img/photo-f200541151-1440.jpg 1440w" sizes="(max-width: 639px) 150vw, 100vw" alt="A white pelamin with a sofa, lanterns and flowers under a house porch" width="960" height="722" loading="lazy" decoding="async" data-source="stand-in" data-subject="pelamin"></div>
+      <div class="close__media"><img src="/assets/img/venue-greenhall-1024.jpg" srcset="/assets/img/venue-greenhall-500.jpg 500w, /assets/img/venue-greenhall-1024.jpg 1024w" sizes="(max-width: 639px) 150vw, 100vw" alt="A glasshouse wedding hall with a green-carpeted stage, orange floral arches and strings of hanging bulbs" width="1024" height="683" loading="lazy" decoding="async" data-source="client" data-subject="wedding hall" style="object-position: 50% 74%"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -781,5 +943,8 @@
 <script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/assets/layout/layout.js"></script>
 <script type="module" src="/src/lead.js"></script>
+<script type="module" src="/src/frames.js"></script>
+<script type="module" src="/src/hero.js"></script>
+<script type="module" src="/src/scenes.js"></script>
 </body>
 </html>
