@@ -224,7 +224,7 @@ async function send() {
 </script>
 
 <template>
-  <Recorder v-if="screen === 'video'" :slug="slug" source="event" :couple="couple" :art="kadMode ? null : art" :art-size="artSize" :theme="ev?.theme" @back="go('landing')" @done="doneKind = 'video'; go('done')" />
+  <Recorder v-if="screen === 'video'" :slug="slug" source="event" :couple="couple" :art="kadMode ? null : art" :art-size="artSize" :theme="ev?.theme" :can-save="ev?.guest_save" @back="go('landing')" @done="doneKind = 'video'; go('done')" />
 
   <div v-else class="shell">
     <div class="app">
@@ -328,6 +328,7 @@ async function send() {
           <button class="btn primary" :disabled="sending || err === 'upClosed'" @click="send">
             {{ sending ? t('sending') : err && err !== 'upClosed' ? t('retry') : t('sendPhoto') }}
           </button>
+          <a v-if="ev.guest_save" class="btn sm" :href="shot.url" :download="`${slug}-photo.jpg`"><svg class="ic sm"><use href="#i-download" /></svg>{{ t('saveMine') }}</a>
           <button class="linkbtn" :disabled="sending" @click="dropShot">{{ t(picked.length ? 'startOver' : 'retakePhoto') }}</button>
         </template>
 

@@ -6,7 +6,7 @@ import { t, LangToggle } from './i18n.js'
 import { resolve, bouquet, cover, recLayers, artBox, REC } from './themes.js'
 import CamError from './CamError.vue'
 
-const props = defineProps({ slug: String, source: { type: String, default: 'event' }, couple: String, art: String, artSize: Array, theme: Object })
+const props = defineProps({ slug: String, source: { type: String, default: 'event' }, couple: String, art: String, artSize: Array, theme: Object, canSave: Boolean })
 const emit = defineEmits(['back', 'done'])
 
 const MAX = 30
@@ -329,6 +329,7 @@ onBeforeUnmount(() => clip.value && URL.revokeObjectURL(clip.value.url))
           <button class="btn primary" :disabled="sending || err === 'upClosed'" @click="send">
             {{ sending ? `${t('sending')} ${Math.round(pct * 100)}%` : err && err !== 'upClosed' ? t('retry') : t('send') }}
           </button>
+          <a v-if="canSave" class="btn sm" :href="clip.url" :download="`${slug}-video.${clip.mime.includes('mp4') ? 'mp4' : 'webm'}`"><svg class="ic sm"><use href="#i-download" /></svg>{{ t('saveMine') }}</a>
           <button class="linkbtn" :disabled="sending" @click="phase = 'record'">{{ t('retake') }}</button>
         </template>
       </main>

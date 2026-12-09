@@ -38,7 +38,7 @@ function span(v) {
 const NO_THEME = { preset: 'zamrud', deep: '', accent: '', paper: '', font: '', art: '', art_size: '', art_mode: '', frame: '', strip: '', frame_fit: '', strip_fit: '', rights_at: '' }
 const f = ref({
   slug: '', bride: '', groom: '', event_date: '', start_time: '', end_time: '', venue: '', address: '',
-  window_start: '', window_end: '', expires_at: '', default_lang: 'ms', published: false, couple_email: '', rsvp: false,
+  window_start: '', window_end: '', expires_at: '', default_lang: 'ms', published: false, couple_email: '', rsvp: false, guest_save: false,
   content: { hosts: '', aturcara: [], contacts: [], music_path: '', youtube: '', lat: null, lng: null, place_id: null },
   theme: { ...NO_THEME },
 })
@@ -155,7 +155,7 @@ async function save(stay = false) {
   const row = {
     slug: v.slug.trim().toLowerCase(), bride: v.bride.trim(), groom: v.groom.trim(), event_date: v.event_date,
     venue: v.venue || null, address: v.address || null, default_lang: v.default_lang, published: v.published,
-    couple_email: v.couple_email || null, rsvp: v.rsvp, ...span(v),
+    couple_email: v.couple_email || null, rsvp: v.rsvp, guest_save: v.guest_save, ...span(v),
     content: { ...v.content, aturcara: v.content.aturcara.filter((a) => a.time || a.item), contacts: v.content.contacts.filter((c) => c.name || c.phone) },
     theme: Object.fromEntries(Object.entries(v.theme).filter(([, x]) => x)),
   }
@@ -511,6 +511,7 @@ function drawSheet(card) {
         <header><h2>Couple</h2><p class="hint left">Names as they appear on the guestbook and table card.</p></header>
         <div class="fs-body">
           <label class="check-row"><input v-model="f.rsvp" type="checkbox" /> Invitation + RSVP <em>(add-on: venue, aturcara, contacts, music)</em></label>
+          <label class="check-row"><input v-model="f.guest_save" type="checkbox" /> Guests can save their photo / video <em>(only if the couple asks)</em></label>
           <div class="cols c3">
             <label class="field"><span>Groom</span><input v-model="f.groom" required maxlength="40" /></label>
             <label class="field"><span>Bride</span><input v-model="f.bride" required maxlength="40" /></label>

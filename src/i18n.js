@@ -73,6 +73,7 @@ const S = {
   photoReview: ['Semak gambar anda', 'Review your photo'],
   sendPhoto: ['Hantar gambar', 'Send photo'],
   retakePhoto: ['Ambil semula', 'Retake'],
+  saveMine: ['Simpan ke telefon', 'Save to phone'],
   fromGallery: ['Pilih dari galeri', 'Choose from gallery'],
   fromGalleryStrip: ['Atau pilih gambar ini dari galeri', 'Or choose this one from gallery'],
   stripStep: ['Gambar {n} daripada 3', 'Photo {n} of 3'],
