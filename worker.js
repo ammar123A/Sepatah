@@ -1,4 +1,4 @@
-// Runs only when no file in dist matches (/ and /credits are real files, so they never get here).
+// Runs only when no file in dist matches (/, /contoh and /credits are real files, so they never get here).
 // Page routes (/:slug, /admin, /g/:token) get the Vue app, same split as appShell in vite.config.js.
 // Missing files (anything with a dot) stay 404 so a stale chunk never comes back as HTML.
 export default {
