@@ -38,6 +38,7 @@ function upload(blob, path, onProgress) {
     // legacy anon keys are JWTs and go in Authorization too; new publishable keys must not
     if (KEY.startsWith('eyJ')) x.setRequestHeader('Authorization', `Bearer ${KEY}`)
     x.setRequestHeader('Content-Type', (blob.type || 'application/octet-stream').split(';')[0])
+    x.setRequestHeader('cache-control', 'max-age=31536000') // paths are never reused, so browsers keep the file for a year
     x.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total)
     x.onload = () => (x.status < 300 ? res() : rej(new Error(`${x.status} ${x.responseText}`)))
     x.onerror = () => rej(new Error('network error'))

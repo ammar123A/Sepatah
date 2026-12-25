@@ -1,4 +1,5 @@
-// Hourly, from pg_cron: email the couple a day before their gallery is deleted, then delete expired galleries.
+// Hourly, from pg_cron: make stuck uploads live, email the couple a day before their gallery is deleted, then delete
+// expired galleries. Any failure pings Mato on Telegram.
 // Files go through the Storage API: deleting storage.objects rows in SQL would leave the files behind.
 // Secrets: CRON_SECRET, RESEND_API_KEY, MAIL_FROM, SITE_URL. Deploy with --no-verify-jwt (CRON_SECRET is the auth).
 import { createClient } from 'npm:@supabase/supabase-js@2'
@@ -51,7 +52,11 @@ async function expire(e: any) {
 
 Deno.serve(async (req) => {
   if (!env('CRON_SECRET') || req.headers.get('x-cron-secret') !== env('CRON_SECRET')) return new Response('forbidden', { status: 403 })
-  const out = { reminded: [] as string[], expired: [] as string[], failed: [] as string[] }
+  const out = { finished: 0, reminded: [] as string[], expired: [] as string[], failed: [] as string[] }
+  // wishes whose file arrived but whose finish call never did (see 20261216000000_stuck_uploads.sql)
+  const stuck = await sb.rpc('finish_stuck')
+  if (stuck.error) out.failed.push(`finish_stuck: ${stuck.error.message}`)
+  else out.finished = stuck.data
   async function run(rpc: string, fn: (e: any) => Promise<void>, done: string[]) {
     const { data, error } = await sb.rpc(rpc)
     if (error) return out.failed.push(`${rpc}: ${error.message}`)
@@ -68,5 +73,10 @@ Deno.serve(async (req) => {
   else out.failed.push('RESEND_API_KEY not set, no reminders sent')
   await run('expiry_due', expire, out.expired)
   console.log(JSON.stringify(out))
+  // ponytail: pings every hourly run until the cause is fixed; that repeat is the nudge
+  if (out.failed.length) {
+    const { error } = await sb.rpc('notify_admin', { p_text: ['Sepatah hourly job failed:', ...out.failed].join('\n') })
+    if (error) console.error(`notify_admin: ${error.message}`)
+  }
   return Response.json(out, { status: out.failed.length ? 500 : 200 })
 })

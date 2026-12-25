@@ -177,7 +177,7 @@ async function onMusic(e) {
   busy.value = true
   err.value = ''
   const path = `${id}/music-${Date.now()}.mp3` // new name each time so the CDN never serves the old song
-  const { error } = await sb.storage.from('assets').upload(path, file, { contentType: 'audio/mpeg' })
+  const { error } = await sb.storage.from('assets').upload(path, file, { contentType: 'audio/mpeg', cacheControl: '31536000' })
   busy.value = false
   if (error) return (err.value = error.message)
   f.value.content.music_path = path
@@ -241,7 +241,7 @@ async function onAsset(e, key, layout) {
   busy.value = true
   // new name each time so the CDN never serves the old file
   const path = `${id}/${key}-${Date.now()}.${file.type === 'image/png' ? 'png' : 'jpg'}`
-  const { error } = await sb.storage.from('assets').upload(path, file, { contentType: file.type })
+  const { error } = await sb.storage.from('assets').upload(path, file, { contentType: file.type, cacheControl: '31536000' })
   busy.value = false
   if (error) return (designErr.value = error.message)
   f.value.theme[key] = path

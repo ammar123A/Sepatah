@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "vite build",
+    "build": "npm run check && vite build",
     "preview": "vite preview --host",
     "check": "node src/invite.check.js && node src/themes.check.js"
   },

@@ -13,7 +13,7 @@ const photos = ref([])
 const i = ref(0)
 const cur = computed(() => photos.value[i.value % photos.value.length])
 
-// ponytail: URLs signed for 12 h, longer than any majlis; every reconnect re-signs anyway
+// ponytail: URLs signed for 12 h, longer than any majlis; reconnects reuse them, so a screen left on past 12 h needs a page reload
 const sign = async (rows) => {
   if (!rows.length) return []
   const { data, error } = await sb.storage.from('media').createSignedUrls(rows.map((p) => p.path), 12 * 3600)
@@ -33,7 +33,10 @@ async function load() {
     if (!ev.value) applyTheme(e.theme)
     ev.value = e
     const keep = cur.value?.id
-    photos.value = await sign(rows)
+    // reuse URLs we already have: a fresh signature is a new URL, so the browser would download every photo again
+    const had = new Map(photos.value.map((p) => [p.id, p.url]))
+    const signed = await sign(rows.filter((p) => !had.has(p.id)))
+    photos.value = rows.map((p) => (had.has(p.id) ? { ...p, url: had.get(p.id) } : signed.shift()))
     i.value = Math.max(0, photos.value.findIndex((p) => p.id === keep))
     state.value = 'ok'
   } catch {
