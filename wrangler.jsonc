@@ -2,6 +2,8 @@
   "name": "sepatah",
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  // Build before every deploy and preview upload, so dist exists on every branch.
+  "build": { "command": "npm run build" },
   // Files in dist are served first; worker.js only runs for paths with no matching file.
   "assets": { "directory": "./dist", "binding": "ASSETS" }
 }
