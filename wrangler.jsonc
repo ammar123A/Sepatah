@@ -5,5 +5,7 @@
   // Build before every deploy and preview upload, so dist exists on every branch.
   "build": { "command": "npm run build" },
   // Files in dist are served first; worker.js only runs for paths with no matching file.
-  "assets": { "directory": "./dist", "binding": "ASSETS" }
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  // Required by `wrangler preview`, which Workers Builds runs for non-main branches.
+  "previews": {}
 }
